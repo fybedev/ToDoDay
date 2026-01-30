@@ -9,9 +9,12 @@ import SwiftUI
 
 @main
 struct ToDoDayApp: App {
+    @StateObject private var store = ToDoStore()
+
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .environmentObject(store)
         }
     }
 }
