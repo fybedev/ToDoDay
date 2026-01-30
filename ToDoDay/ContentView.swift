@@ -60,7 +60,7 @@ struct ContentView: View {
             }
             .navigationTitle("ToDoDay")
             .toolbar {
-                // keep a simple Edit toggle or other toolbar actions
+                // keep a simple Edit toggle or other toolbar-related actions
             }
         } detail: {
             // Detail column: greeting aligned top-left
