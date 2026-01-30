@@ -10,10 +10,10 @@ import SwiftUI
 struct ContentView: View {
     @EnvironmentObject var store: ToDoStore
     @State private var newTitle: String = ""
-    @State private var isEditing: Bool = false
 
     var body: some View {
-        NavigationView {
+        NavigationSplitView {
+            // Sidebar: add field + list (unchanged behavior)
             VStack {
                 HStack {
                     TextField("Add new task", text: $newTitle, onCommit: addTask)
@@ -55,17 +55,18 @@ struct ContentView: View {
                         .onDelete(perform: store.delete)
                         .onMove(perform: store.move)
                     }
-                    .listStyle(.plain) // macOS-safe
+                    .listStyle(.plain)
                 }
             }
             .navigationTitle("ToDoDay")
             .toolbar {
-                Button {
-                    withAnimation { isEditing.toggle() }
-                } label: {
-                    Text(isEditing ? "Done" : "Edit")
-                }
+                // keep a simple Edit toggle or other toolbar actions
             }
+        } detail: {
+            // Detail column: greeting aligned top-left
+            GreetingView()
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                .background(Color(NSColor.windowBackgroundColor))
         }
     }
 
@@ -74,6 +75,27 @@ struct ContentView: View {
         guard !trimmed.isEmpty else { return }
         store.add(title: trimmed)
         newTitle = ""
+    }
+}
+
+fileprivate struct GreetingView: View {
+    private var greeting: String { Self.greetingForDate(Date()) }
+
+    var body: some View {
+        Text(greeting)
+            .font(.system(size: 48, weight: .bold))
+            .padding(20)
+            .multilineTextAlignment(.leading)
+    }
+
+    static func greetingForDate(_ date: Date) -> String {
+        let hour = Calendar.current.component(.hour, from: date)
+        switch hour {
+        case 5..<12: return "Good Morning!"
+        case 12..<17: return "Good Afternoon!"
+        case 17..<21: return "Good Evening!"
+        default: return "Good Night!"
+        }
     }
 }
 
